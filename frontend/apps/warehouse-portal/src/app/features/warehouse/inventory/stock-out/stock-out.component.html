@@ -1,0 +1,22 @@
+<p-dialog [(visible)]="visible" header="Stock Out" [modal]="true" [style]="{width: '500px'}" [draggable]="false"
+        (onHide)="onCancel()" styleClass="dialog-header-red">
+        <div class="dialog-content">
+                <div class="form-field"><label>Warehouse <span class="required">*</span></label><p-select
+                                [options]="warehouses" [(ngModel)]="formData.warehouseId" optionLabel="name"
+                                optionValue="id" placeholder="Select" [filter]="true" styleClass="w-full"></p-select>
+                </div>
+                <div class="form-field"><label>Product <span class="required">*</span></label><p-select
+                                [options]="products" [(ngModel)]="formData.productId" optionLabel="name"
+                                optionValue="id" placeholder="Select" [filter]="true" styleClass="w-full"></p-select>
+                </div>
+                <div class="form-field"><label>Quantity <span class="required">*</span></label><p-inputNumber
+                                [(ngModel)]="formData.quantity" [min]="1" mode="decimal" class="w-full"></p-inputNumber>
+                </div>
+                <div class="form-field"><label>Notes</label><textarea pInputTextarea [(ngModel)]="formData.notes"
+                                [rows]="2" class="w-full"></textarea></div>
+        </div>
+        <ng-template pTemplate="footer"><p-button label="Cancel" icon="pi pi-times" [text]="true"
+                        (onClick)="onCancel()"></p-button><p-button label="Stock Out" icon="pi pi-minus"
+                        severity="danger" (onClick)="onSave()" [loading]="saving"
+                        [disabled]="!isValid()"></p-button></ng-template>
+</p-dialog><p-toast position="top-right"></p-toast>

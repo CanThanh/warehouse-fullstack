@@ -1,0 +1,17 @@
+<p-select [options]="statusOptions" [(ngModel)]="selectedValue" optionLabel="label" optionValue="value"
+    [placeholder]="placeholder" [styleClass]="styleClass" (onChange)="onStatusChange($event)" appendTo="body">
+    <ng-template let-option pTemplate="selectedItem">
+        <div class="status-option">
+            <i [class]="option.value ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+                [style.color]="option.value ? '#10b981' : '#ef4444'"></i>
+            <span>{{ option.label }}</span>
+        </div>
+    </ng-template>
+    <ng-template let-option pTemplate="item">
+        <div class="status-option">
+            <i [class]="option.value ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+                [style.color]="option.value ? '#10b981' : '#ef4444'"></i>
+            <span>{{ option.label }}</span>
+        </div>
+    </ng-template>
+</p-select>

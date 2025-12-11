@@ -1,0 +1,120 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center flex-wrap gap-3 p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-warehouse"></i> Inventory
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Track stock levels</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+            <p-button label="Stock In" icon="pi pi-plus" severity="success" (onClick)="showStockIn()"></p-button>
+            <p-button label="Stock Out" icon="pi pi-minus" severity="danger" (onClick)="showStockOut()"></p-button>
+            <p-button label="Transfer" icon="pi pi-arrow-right-arrow-left" severity="info"
+                (onClick)="showTransfer()"></p-button>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(59, 130, 246, 0.15);">
+                        <i class="pi pi-box text-xl" style="color: #3b82f6;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ getTotalItems() }}</span>
+                        <span class="block text-500 text-sm">Total Items</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-6">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(245, 158, 11, 0.15);">
+                        <i class="pi pi-exclamation-triangle text-xl" style="color: #f59e0b;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ getLowStockCount() }}</span>
+                        <span class="block text-500 text-sm">Low Stock</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="flex gap-3 mb-3">
+        <p-select [options]="warehouses" [(ngModel)]="selectedWarehouse" optionLabel="name" optionValue="id"
+            placeholder="All Warehouses" [showClear]="true" (onChange)="loadData()"></p-select>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="inventories" [loading]="isLoading" styleClass="p-datatable-striped" [rowHover]="true"
+            [paginator]="true" [rows]="10">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Warehouse</th>
+                    <th pSortableColumn="quantity">Quantity <p-sortIcon field="quantity"></p-sortIcon></th>
+                    <th>Min/Max</th>
+                    <th style="width: 100px;">Status</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-inv>
+                <tr>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <div class="flex align-items-center justify-content-center border-round"
+                                style="width: 36px; height: 36px; background: rgba(59, 130, 246, 0.15);">
+                                <i class="pi pi-box" style="color: #3b82f6;"></i>
+                            </div>
+                            <span class="font-medium">{{ inv.productName }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <p-tag [value]="inv.productSku" severity="secondary" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <span class="flex align-items-center gap-2">
+                            <i class="pi pi-building text-500"></i>
+                            {{ inv.warehouseName }}
+                        </span>
+                    </td>
+                    <td>
+                        <span [class]="inv.quantity <= inv.minQuantity ? 'text-red-500 font-bold' : 'font-medium'">
+                            {{ inv.quantity | number }}
+                        </span>
+                    </td>
+                    <td class="text-500">{{ inv.minQuantity }} / {{ inv.maxQuantity }}</td>
+                    <td>
+                        <p-tag [value]="getStockStatus(inv)" [severity]="getStockSeverity(inv)"
+                            [rounded]="true"></p-tag>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="6" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-inbox text-4xl opacity-50"></i>
+                            <span>No data</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-stock-in (saved)="onSaved()"></app-stock-in>
+<app-stock-out (saved)="onSaved()"></app-stock-out>
+<app-stock-transfer (saved)="onSaved()"></app-stock-transfer>
+<p-toast position="top-right"></p-toast>

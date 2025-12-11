@@ -1,0 +1,38 @@
+<p-dialog [(visible)]="visible" header="Edit User" [modal]="true" [style]="{width: '700px'}" [draggable]="false"
+        (onHide)="onCancel()">
+        <div class="flex flex-column gap-4">
+                <div class="grid">
+                        <div class="col-6">
+                                <div class="flex flex-column gap-2">
+                                        <label class="font-semibold text-sm">First Name <span
+                                                        class="text-red-500">*</span></label>
+                                        <input type="text" pInputText [(ngModel)]="formData.firstName"
+                                                placeholder="First name" class="w-full" />
+                                </div>
+                        </div>
+                        <div class="col-6">
+                                <div class="flex flex-column gap-2">
+                                        <label class="font-semibold text-sm">Last Name <span
+                                                        class="text-red-500">*</span></label>
+                                        <input type="text" pInputText [(ngModel)]="formData.lastName"
+                                                placeholder="Last name" class="w-full" />
+                                </div>
+                        </div>
+                </div>
+                <div class="flex flex-column gap-2">
+                        <label class="font-semibold text-sm">Email <span class="text-red-500">*</span></label>
+                        <input type="email" pInputText [(ngModel)]="formData.email" placeholder="Email address"
+                                class="w-full" />
+                </div>
+                <div class="flex flex-column gap-2">
+                        <label class="font-semibold text-sm">Status</label>
+                        <lib-status-select [(ngModel)]="formData.isActive" styleClass="w-full"></lib-status-select>
+                </div>
+        </div>
+        <ng-template pTemplate="footer">
+                <p-button label="Cancel" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+                <p-button label="Update" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+                        [disabled]="!isValid()"></p-button>
+        </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

@@ -1,0 +1,106 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-bars"></i> Menus
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Manage navigation menus</p>
+        </div>
+        <p-button label="Add Menu" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(236, 72, 153, 0.15);">
+                        <i class="pi pi-bars text-xl" style="color: #ec4899;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
+                        <span class="block text-500 text-sm">Total Menus</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex gap-3 mb-3">
+        <p-iconfield>
+            <p-inputicon styleClass="pi pi-search"></p-inputicon>
+            <input type="text" pInputText placeholder="Search menus..." (input)="onSearch($event)" />
+        </p-iconfield>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="menus" [loading]="isLoading" [paginator]="true" [rows]="pageSize" [totalRecords]="totalCount"
+            [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Menu</th>
+                    <th>Route</th>
+                    <th>Icon</th>
+                    <th>Order</th>
+                    <th style="width: 100px;">Active</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-menu>
+                <tr>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <div class="flex align-items-center justify-content-center border-round"
+                                style="width: 36px; height: 36px; background: rgba(236, 72, 153, 0.15);">
+                                <i class="pi" [ngClass]="menu.icon || 'pi-bars'" style="color: #ec4899;"></i>
+                            </div>
+                            <span class="font-medium">{{ menu.name }}</span>
+                        </div>
+                    </td>
+                    <td><span class="text-500">{{ menu.route || '-' }}</span></td>
+                    <td>
+                        <span class="flex align-items-center gap-2 text-500">
+                            <i class="pi" [ngClass]="menu.icon || 'pi-bars'"></i>
+                            {{ menu.icon || '-' }}
+                        </span>
+                    </td>
+                    <td>
+                        <p-tag [value]="menu.order?.toString() || '0'" severity="secondary" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <p-tag [value]="menu.isActive ? 'Active' : 'Inactive'"
+                            [severity]="menu.isActive ? 'success' : 'danger'" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex gap-1 justify-content-center">
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                                (onClick)="showEdit(menu)"></p-button>
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                                (onClick)="onDelete(menu.id)"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="6" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-bars text-4xl opacity-50"></i>
+                            <span>No menus found</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-menu-add (saved)="onSaved()"></app-menu-add>
+<app-menu-edit (saved)="onSaved()"></app-menu-edit>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>

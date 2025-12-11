@@ -1,0 +1,54 @@
+<p-dialog [(visible)]="visible" header="Edit Menu" [modal]="true" [style]="{width: '700px'}" [draggable]="false"
+        (onHide)="onCancel()">
+        <div class="flex flex-column gap-4">
+                <div class="grid">
+                        <div class="col-6">
+                                <div class="flex flex-column gap-2">
+                                        <label class="font-semibold text-sm">Name <span
+                                                        class="text-red-500">*</span></label>
+                                        <input type="text" pInputText [(ngModel)]="formData.name"
+                                                placeholder="Menu name" class="w-full" />
+                                </div>
+                        </div>
+                        <div class="col-6">
+                                <div class="flex flex-column gap-2">
+                                        <label class="font-semibold text-sm">Icon</label>
+                                        <input type="text" pInputText [(ngModel)]="formData.icon"
+                                                placeholder="e.g. pi-home" class="w-full" />
+                                </div>
+                        </div>
+                </div>
+                <div class="flex flex-column gap-2">
+                        <label class="font-semibold text-sm">Route</label>
+                        <input type="text" pInputText [(ngModel)]="formData.route" placeholder="/path/to/page"
+                                class="w-full" />
+                </div>
+                <div class="grid">
+                        <div class="col-6">
+                                <div class="flex flex-column gap-2">
+                                        <label class="font-semibold text-sm">Parent Menu</label>
+                                        <p-select [options]="parentMenus" [(ngModel)]="formData.parentId"
+                                                optionLabel="name" optionValue="id" placeholder="None"
+                                                [showClear]="true" styleClass="w-full"></p-select>
+                                </div>
+                        </div>
+                        <div class="col-6">
+                                <div class="flex flex-column gap-2">
+                                        <label class="font-semibold text-sm">Order</label>
+                                        <p-inputNumber [(ngModel)]="formData.order" [min]="0"
+                                                styleClass="w-full"></p-inputNumber>
+                                </div>
+                        </div>
+                </div>
+                <div class="flex flex-column gap-2">
+                        <label class="font-semibold text-sm">Status</label>
+                        <lib-status-select [(ngModel)]="formData.isActive" styleClass="w-full"></lib-status-select>
+                </div>
+        </div>
+        <ng-template pTemplate="footer">
+                <p-button label="Cancel" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+                <p-button label="Update" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+                        [disabled]="!isValid()"></p-button>
+        </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

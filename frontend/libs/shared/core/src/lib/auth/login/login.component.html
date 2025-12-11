@@ -1,0 +1,43 @@
+<div class="flex align-items-center justify-content-center min-h-screen p-4"
+    style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-700) 100%);">
+    <div class="surface-card border-round-xl shadow-8 p-5 w-full" style="max-width: 28rem;">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h2 class="text-2xl font-bold text-900 m-0">Sign in to your account</h2>
+        </div>
+
+        <!-- Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
+            <div class="flex flex-column gap-2">
+                <label for="email" class="font-medium text-900">Email</label>
+                <input id="email" type="email" pInputText formControlName="email" placeholder="Email address"
+                    class="w-full" />
+            </div>
+
+            <div class="flex flex-column gap-2">
+                <label for="password" class="font-medium text-900">Password</label>
+                <p-password id="password" formControlName="password" placeholder="Password" [toggleMask]="true"
+                    [feedback]="false" styleClass="w-full" inputStyleClass="w-full"></p-password>
+            </div>
+
+            <!-- Error Message -->
+            <p-message *ngIf="error" severity="error" [text]="error" styleClass="w-full"></p-message>
+
+            <!-- Forgot Password Link -->
+            <div class="text-right">
+                <a [routerLink]="forgotPasswordRoute" class="text-primary no-underline font-medium text-sm">Forgot your
+                    password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <p-button type="submit" [label]="loading ? 'Signing in...' : 'Sign in'"
+                [disabled]="loginForm.invalid || loading" [loading]="loading" styleClass="w-full"></p-button>
+
+            <!-- Register Link -->
+            <div class="text-center">
+                <a [routerLink]="registerRoute" class="text-primary no-underline font-medium">Don't have an account?
+                    Sign up</a>
+            </div>
+        </form>
+    </div>
+</div>

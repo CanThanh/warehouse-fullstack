@@ -1,0 +1,176 @@
+/* Custom Dialog Header for Permissions */
+:host ::ng-deep .p-dialog .p-dialog-header {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: white !important;
+    padding: 1.25rem 1.5rem !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-title {
+    font-weight: 700 !important;
+    font-size: 1.125rem !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-header-icon {
+    color: white !important;
+    opacity: 0.8;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-header-icon:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-content {
+    padding: 0 !important;
+}
+
+/* Tab buttons styling */
+.tab-buttons {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    border-bottom: 2px solid var(--surface-border, #e5e7eb);
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 0.75rem 1rem 0;
+}
+
+.tab-buttons button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-color-secondary, #6b7280);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s ease;
+    border-radius: 8px 8px 0 0;
+}
+
+.tab-buttons button:hover {
+    color: var(--primary-color, #6366f1);
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.tab-buttons button.active {
+    color: var(--primary-color, #6366f1);
+    border-bottom-color: var(--primary-color, #6366f1);
+    background: var(--surface-card, #ffffff);
+}
+
+.tab-buttons button i {
+    font-size: 1.1rem;
+}
+
+/* Tab content area */
+.tab-content {
+    min-height: 350px;
+    padding: 1.5rem;
+}
+
+/* Assign section (dropdown + button row) */
+.assign-section {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-end;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    border: 1px solid var(--surface-border, #e5e7eb);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.assign-section p-select {
+    flex: 1;
+}
+
+.assign-section ::ng-deep .p-select {
+    width: 100%;
+}
+
+.assign-section ::ng-deep .p-button-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Empty state message */
+.text-center {
+    text-align: center;
+    color: var(--text-color-secondary, #6b7280);
+    padding: 3rem 2rem !important;
+    font-style: italic;
+}
+
+/* Table styling enhancements */
+:host ::ng-deep .p-datatable {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--surface-border, #e5e7eb);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+:host ::ng-deep .p-datatable .p-datatable-header {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 1px solid var(--surface-border, #e5e7eb);
+    padding: 1rem;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    color: var(--text-color, #1f2937);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border-bottom: 2px solid var(--surface-border, #e5e7eb);
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody>tr>td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--surface-border, #f1f5f9);
+    vertical-align: middle;
+    color: #475569;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody>tr:last-child>td {
+    border-bottom: none;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody>tr:hover {
+    background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+}
+
+/* Role/Group icons in table */
+:host ::ng-deep .p-datatable .p-datatable-tbody>tr>td i.pi-shield {
+    color: #6366f1;
+    font-size: 1rem;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody>tr>td i.pi-users {
+    color: #10b981;
+    font-size: 1rem;
+}
+
+/* Delete button styling */
+:host ::ng-deep .p-button.p-button-danger.p-button-text {
+    transition: all 0.2s ease;
+}
+
+:host ::ng-deep .p-button.p-button-danger.p-button-text:hover {
+    background: rgba(239, 68, 68, 0.1);
+    transform: scale(1.1);
+}
+
+/* Loading state */
+:host ::ng-deep .p-datatable-loading-overlay {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+}

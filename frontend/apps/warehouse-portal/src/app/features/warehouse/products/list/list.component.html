@@ -1,0 +1,130 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-box"></i> Products
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Manage product catalog</p>
+        </div>
+        <p-button label="Add Product" icon="pi pi-plus" severity="success" (onClick)="showAddDialog()"></p-button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-4">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.15);">
+                        <i class="pi pi-check-circle text-xl" style="color: #10b981;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ getActiveCount() }}</span>
+                        <span class="block text-500 text-sm">Active</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-4">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(239, 68, 68, 0.15);">
+                        <i class="pi pi-times-circle text-xl" style="color: #ef4444;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ getInactiveCount() }}</span>
+                        <span class="block text-500 text-sm">Inactive</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-4">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.15);">
+                        <i class="pi pi-box text-xl" style="color: #22c55e;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ products.length }}</span>
+                        <span class="block text-500 text-sm">Total</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="products" [loading]="isLoading" styleClass="p-datatable-striped" [rowHover]="true"
+            [paginator]="true" [rows]="10">
+            <ng-template pTemplate="caption">
+                <div class="flex gap-3">
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-search"></i>
+                        <input pInputText type="text" (input)="onSearch($event)" placeholder="Search..." />
+                    </span>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="sku">SKU <p-sortIcon field="sku"></p-sortIcon></th>
+                    <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+                    <th>Category</th>
+                    <th pSortableColumn="unitPrice">Price <p-sortIcon field="unitPrice"></p-sortIcon></th>
+                    <th style="width: 100px;">Status</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td>
+                        <p-tag [value]="item.sku" severity="secondary" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <div class="flex align-items-center justify-content-center border-round"
+                                style="width: 36px; height: 36px; background: rgba(34, 197, 94, 0.15);">
+                                <i class="pi pi-box" style="color: #22c55e;"></i>
+                            </div>
+                            <span class="font-medium">{{ item.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ item.categoryName || '—' }}</td>
+                    <td><span class="font-semibold text-green-600">{{ item.unitPrice | currency:'VND':'symbol':'1.0-0'
+                            }}</span></td>
+                    <td>
+                        <p-tag [value]="item.isActive ? 'Active' : 'Inactive'"
+                            [severity]="item.isActive ? 'success' : 'danger'" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex gap-1 justify-content-center">
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                                (onClick)="showEditDialog(item)"></p-button>
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                                (onClick)="onDelete(item.id)"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="6" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-inbox text-4xl opacity-50"></i>
+                            <span>No data</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-product-add (saved)="onSaved()"></app-product-add>
+<app-product-edit (saved)="onSaved()"></app-product-edit>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>

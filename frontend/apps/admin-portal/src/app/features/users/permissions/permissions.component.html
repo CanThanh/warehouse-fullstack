@@ -1,0 +1,91 @@
+<p-dialog [(visible)]="visible"
+    [header]="'Phân quyền: ' + (selectedUser?.firstName || '') + ' ' + (selectedUser?.lastName || '')" [modal]="true"
+    [style]="{width: '700px'}" [draggable]="false" (onHide)="hide()">
+
+    <!-- Custom Tabs -->
+    <div class="tab-buttons">
+        <button [class.active]="activeTab === 'roles'" (click)="activeTab = 'roles'">
+            <i class="pi pi-shield"></i> Roles
+        </button>
+        <button [class.active]="activeTab === 'groups'" (click)="activeTab = 'groups'">
+            <i class="pi pi-users"></i> Groups
+        </button>
+    </div>
+
+    <!-- Roles Tab -->
+    @if (activeTab === 'roles') {
+    <div class="tab-content">
+        <div class="assign-section">
+            <p-select [options]="getAvailableRoles()" [(ngModel)]="selectedRoleId" optionLabel="name" optionValue="id"
+                placeholder="Chọn role..." [filter]="true" styleClass="w-full"></p-select>
+            <p-button label="Gán Role" icon="pi pi-plus" severity="success" (onClick)="assignRole()"
+                [disabled]="!selectedRoleId" [loading]="loading()"></p-button>
+        </div>
+
+        <p-table [value]="userRoles()" [loading]="loading()" styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Role</th>
+                    <th>Assigned At</th>
+                    <th style="width: 80px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td><i class="pi pi-shield" style="margin-right: 0.5rem;"></i>{{ item.roleName }}</td>
+                    <td>{{ item.assignedAt | date:'short' }}</td>
+                    <td>
+                        <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                            (onClick)="removeRole(item.roleId)"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="3" class="text-center">Chưa có role nào</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    }
+
+    <!-- Groups Tab -->
+    @if (activeTab === 'groups') {
+    <div class="tab-content">
+        <div class="assign-section">
+            <p-select [options]="getAvailableGroups()" [(ngModel)]="selectedGroupId" optionLabel="name" optionValue="id"
+                placeholder="Chọn group..." [filter]="true" styleClass="w-full"></p-select>
+            <p-button label="Gán Group" icon="pi pi-plus" severity="success" (onClick)="assignGroup()"
+                [disabled]="!selectedGroupId" [loading]="loading()"></p-button>
+        </div>
+
+        <p-table [value]="userGroups()" [loading]="loading()" styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Group</th>
+                    <th>Assigned At</th>
+                    <th style="width: 80px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td><i class="pi pi-users" style="margin-right: 0.5rem;"></i>{{ item.groupName }}</td>
+                    <td>{{ item.assignedAt | date:'short' }}</td>
+                    <td>
+                        <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                            (onClick)="removeGroup(item.groupId)"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="3" class="text-center">Chưa thuộc group nào</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    }
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>

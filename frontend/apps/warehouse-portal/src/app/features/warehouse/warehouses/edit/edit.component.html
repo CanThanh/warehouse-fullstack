@@ -1,0 +1,27 @@
+<p-dialog [(visible)]="visible" header="Edit Warehouse" [modal]="true" [style]="{width: '700px'}" [draggable]="false"
+    (onHide)="onCancel()">
+    <div class="flex flex-column gap-4">
+        <div class="flex flex-column gap-2">
+            <label class="font-semibold text-sm">Name <span class="text-red-500">*</span></label>
+            <input pInputText [(ngModel)]="formData.name" placeholder="Warehouse name" class="w-full" />
+        </div>
+        <div class="flex flex-column gap-2">
+            <label class="font-semibold text-sm">Location</label>
+            <input pInputText [(ngModel)]="formData.location" placeholder="Location" class="w-full" />
+        </div>
+        <div class="flex flex-column gap-2">
+            <label class="font-semibold text-sm">Description</label>
+            <textarea pInputTextarea [(ngModel)]="formData.description" [rows]="3" class="w-full"></textarea>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label class="font-semibold text-sm">Status</label>
+            <lib-status-select [(ngModel)]="formData.isActive" styleClass="w-full"></lib-status-select>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button label="Cancel" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+        <p-button label="Update" icon="pi pi-check" severity="secondary" (onClick)="onSave()" [loading]="saving"
+            [disabled]="!formData.name"></p-button>
+    </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

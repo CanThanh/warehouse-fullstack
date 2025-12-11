@@ -1,0 +1,28 @@
+<p-dialog [(visible)]="visible" header="Transfer Stock" [modal]="true" [style]="{width: '550px'}" [draggable]="false"
+        (onHide)="onCancel()" styleClass="dialog-header-blue">
+        <div class="dialog-content">
+                <div class="form-field"><label>Product <span class="required">*</span></label><p-select
+                                [options]="products" [(ngModel)]="formData.productId" optionLabel="name"
+                                optionValue="id" placeholder="Select" [filter]="true" styleClass="w-full"></p-select>
+                </div>
+                <div class="form-row">
+                        <div class="form-field"><label>From <span class="required">*</span></label><p-select
+                                        [options]="warehouses" [(ngModel)]="formData.fromWarehouseId" optionLabel="name"
+                                        optionValue="id" placeholder="Source" [filter]="true"
+                                        styleClass="w-full"></p-select></div>
+                        <div class="form-field"><label>To <span class="required">*</span></label><p-select
+                                        [options]="warehouses" [(ngModel)]="formData.toWarehouseId" optionLabel="name"
+                                        optionValue="id" placeholder="Destination" [filter]="true"
+                                        styleClass="w-full"></p-select></div>
+                </div>
+                <div class="form-field"><label>Quantity <span class="required">*</span></label><p-inputNumber
+                                [(ngModel)]="formData.quantity" [min]="1" mode="decimal" class="w-full"></p-inputNumber>
+                </div>
+                <div class="form-field"><label>Notes</label><textarea pInputTextarea [(ngModel)]="formData.notes"
+                                [rows]="2" class="w-full"></textarea></div>
+        </div>
+        <ng-template pTemplate="footer"><p-button label="Cancel" icon="pi pi-times" [text]="true"
+                        (onClick)="onCancel()"></p-button><p-button label="Transfer" icon="pi pi-arrow-right-arrow-left"
+                        severity="info" (onClick)="onSave()" [loading]="saving"
+                        [disabled]="!isValid()"></p-button></ng-template>
+</p-dialog><p-toast position="top-right"></p-toast>

@@ -1,0 +1,144 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Dashboard Header -->
+    <div class="mb-4">
+        <h1 class="m-0 text-2xl font-bold text-900">Dashboard</h1>
+        <p class="m-0 mt-1 text-500">Welcome to the Admin Portal</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center justify-content-between">
+                    <div>
+                        <p class="m-0 text-500 text-sm">Total Users</p>
+                        <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
+                    </div>
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(59, 130, 246, 0.15);">
+                        <i class="pi pi-users text-xl" style="color: #3b82f6;"></i>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center justify-content-between">
+                    <div>
+                        <p class="m-0 text-500 text-sm">Total Roles</p>
+                        <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
+                    </div>
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.15);">
+                        <i class="pi pi-shield text-xl" style="color: #10b981;"></i>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center justify-content-between">
+                    <div>
+                        <p class="m-0 text-500 text-sm">Total Groups</p>
+                        <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
+                    </div>
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(139, 92, 246, 0.15);">
+                        <i class="pi pi-sitemap text-xl" style="color: #8b5cf6;"></i>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center justify-content-between">
+                    <div>
+                        <p class="m-0 text-500 text-sm">Menu Items</p>
+                        <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
+                    </div>
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(249, 115, 22, 0.15);">
+                        <i class="pi pi-list text-xl" style="color: #f97316;"></i>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <p-card styleClass="mb-4">
+        <ng-template pTemplate="title">Quick Actions</ng-template>
+        <ng-template pTemplate="content">
+            <div class="grid">
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/users"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-user-plus text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Manage Users</span>
+                    </a>
+                </div>
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/roles"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-shield text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Manage Roles</span>
+                    </a>
+                </div>
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/groups"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-sitemap text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Manage Groups</span>
+                    </a>
+                </div>
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/menus"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-list text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Manage Menus</span>
+                    </a>
+                </div>
+            </div>
+        </ng-template>
+    </p-card>
+
+    <!-- Warehouse Section -->
+    <p-card>
+        <ng-template pTemplate="title">Warehouse Quick Actions</ng-template>
+        <ng-template pTemplate="content">
+            <div class="grid">
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/warehouse/warehouses"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-building text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Warehouses</span>
+                    </a>
+                </div>
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/warehouse/products"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-box text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Products</span>
+                    </a>
+                </div>
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/warehouse/categories"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-tags text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Categories</span>
+                    </a>
+                </div>
+                <div class="col-6 md:col-3">
+                    <a routerLink="/admin/warehouse/inventory"
+                        class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
+                        <i class="pi pi-chart-bar text-2xl text-primary"></i>
+                        <span class="font-medium text-sm">Inventory</span>
+                    </a>
+                </div>
+            </div>
+        </ng-template>
+    </p-card>
+</div>

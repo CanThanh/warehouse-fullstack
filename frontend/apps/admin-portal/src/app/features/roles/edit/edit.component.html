@@ -1,0 +1,21 @@
+<p-dialog [(visible)]="visible" header="Edit Role" [modal]="true" [style]="{width: '700px'}" [draggable]="false"
+        (onHide)="onCancel()">
+        <div class="flex flex-column gap-4">
+                <div class="flex flex-column gap-2">
+                        <label class="font-semibold text-sm">Name <span class="text-red-500">*</span></label>
+                        <input type="text" pInputText [(ngModel)]="formData.name" placeholder="Role name"
+                                class="w-full" />
+                </div>
+                <div class="flex flex-column gap-2">
+                        <label class="font-semibold text-sm">Description</label>
+                        <textarea pInputTextarea [(ngModel)]="formData.description" [rows]="3" placeholder="Description"
+                                class="w-full"></textarea>
+                </div>
+        </div>
+        <ng-template pTemplate="footer">
+                <p-button label="Cancel" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+                <p-button label="Update" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+                        [disabled]="!isValid()"></p-button>
+        </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

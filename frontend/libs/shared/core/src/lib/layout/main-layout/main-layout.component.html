@@ -1,0 +1,17 @@
+<div class="flex min-h-screen surface-ground">
+    <!-- Sidebar -->
+    <lib-sidebar [isOpen]="sidebarOpen" [appTitle]="appTitle" [appShortTitle]="appShortTitle" [menuItems]="menuItems"
+        [currentApp]="currentApp" (toggleSidebar)="toggleSidebar()" />
+
+    <!-- Main content -->
+    <div class="flex-1 flex flex-column transition-all transition-duration-300"
+        [style.margin-left]="sidebarOpen ? '260px' : '64px'">
+        <!-- Header -->
+        <lib-header (toggleSidebar)="toggleSidebar()" />
+
+        <!-- Page content -->
+        <main class="flex-1 p-4 overflow-y-auto">
+            <router-outlet />
+        </main>
+    </div>
+</div>

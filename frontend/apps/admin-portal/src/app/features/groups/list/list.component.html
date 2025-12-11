@@ -1,0 +1,94 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-sitemap"></i> Groups
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Manage user groups</p>
+        </div>
+        <p-button label="Add Group" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(20, 184, 166, 0.15);">
+                        <i class="pi pi-sitemap text-xl" style="color: #14b8a6;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
+                        <span class="block text-500 text-sm">Total Groups</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex gap-3 mb-3">
+        <p-iconfield>
+            <p-inputicon styleClass="pi pi-search"></p-inputicon>
+            <input type="text" pInputText placeholder="Search groups..." (input)="onSearch($event)" />
+        </p-iconfield>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="groups" [loading]="isLoading" [paginator]="true" [rows]="pageSize" [totalRecords]="totalCount"
+            [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Group</th>
+                    <th>Description</th>
+                    <th>Roles</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-group>
+                <tr>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <div class="flex align-items-center justify-content-center border-round"
+                                style="width: 36px; height: 36px; background: rgba(20, 184, 166, 0.15);">
+                                <i class="pi pi-sitemap" style="color: #14b8a6;"></i>
+                            </div>
+                            <span class="font-medium">{{ group.name }}</span>
+                        </div>
+                    </td>
+                    <td><span class="text-500">{{ group.description || '-' }}</span></td>
+                    <td>
+                        <p-tag [value]="(group.roles?.length || 0) + ' roles'" severity="info" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex gap-1 justify-content-center">
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                                (onClick)="showEdit(group)"></p-button>
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                                (onClick)="onDelete(group.id)"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="4" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-sitemap text-4xl opacity-50"></i>
+                            <span>No groups found</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-group-add (saved)="onSaved()"></app-group-add>
+<app-group-edit (saved)="onSaved()"></app-group-edit>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>

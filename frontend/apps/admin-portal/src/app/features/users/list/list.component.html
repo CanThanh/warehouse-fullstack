@@ -1,0 +1,117 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-users"></i> Users
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Manage user accounts</p>
+        </div>
+        <p-button label="Add User" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6">
+            <p-card styleClass="h-full">
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(99, 102, 241, 0.15);">
+                        <i class="pi pi-users text-xl" style="color: #6366f1;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
+                        <span class="block text-500 text-sm">Total Users</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-6">
+            <p-card styleClass="h-full">
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.15);">
+                        <i class="pi pi-check-circle text-xl" style="color: #10b981;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ getActiveCount() }}</span>
+                        <span class="block text-500 text-sm">Active</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex gap-3 mb-3">
+        <p-iconfield>
+            <p-inputicon styleClass="pi pi-search"></p-inputicon>
+            <input type="text" pInputText placeholder="Search users..." (input)="onSearch($event)" />
+        </p-iconfield>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="users" [loading]="isLoading" [paginator]="true" [rows]="pageSize" [totalRecords]="totalCount"
+            [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th style="width: 100px;">Status</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-user>
+                <tr>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <p-avatar [label]="getInitials(user)" shape="circle"></p-avatar>
+                            <span class="font-medium">{{ user.firstName }} {{ user.lastName }}</span>
+                        </div>
+                    </td>
+                    <td><span class="text-500">{{ user.email }}</span></td>
+                    <td>
+                        <div class="flex flex-wrap gap-1">
+                            @for (role of user.roles; track role) {
+                            <p-tag [value]="role" severity="info" [rounded]="true"></p-tag>
+                            }
+                        </div>
+                    </td>
+                    <td>
+                        <p-tag [value]="user.isActive ? 'Active' : 'Inactive'"
+                            [severity]="user.isActive ? 'success' : 'danger'" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex gap-1 justify-content-center">
+                            <p-button icon="pi pi-shield" [rounded]="true" [text]="true" severity="secondary"
+                                pTooltip="Phân quyền" (onClick)="showPermissions(user)"></p-button>
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                                (onClick)="showEdit(user)"></p-button>
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                                (onClick)="onDelete(user.id)"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="5" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-users text-4xl opacity-50"></i>
+                            <span>No users found</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-user-add (saved)="onSaved()"></app-user-add>
+<app-user-edit (saved)="onSaved()"></app-user-edit>
+<app-user-permissions></app-user-permissions>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>

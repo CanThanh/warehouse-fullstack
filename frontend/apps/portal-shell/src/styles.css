@@ -1,0 +1,12 @@
+/* Global Styles - Using PrimeNG Aura Theme + PrimeFlex */
+/* NO CUSTOM CSS - Only PrimeNG + PrimeFlex */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--surface-ground);
+}

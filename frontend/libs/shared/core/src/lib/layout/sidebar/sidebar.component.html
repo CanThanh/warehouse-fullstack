@@ -1,0 +1,51 @@
+<!-- Sidebar container - using inline styles for fixed positioning and transitions -->
+<aside
+    class="fixed left-0 top-0 bottom-0 surface-ground border-right-1 surface-border flex flex-column overflow-hidden z-5 transition-all transition-duration-300"
+    [style.width]="isOpen ? '260px' : '64px'">
+
+    <!-- Logo -->
+    <div class="flex align-items-center justify-content-center h-4rem px-3 border-bottom-1 surface-border surface-card">
+        @if (isOpen) {
+        <h1 class="m-0 text-xl font-bold text-primary white-space-nowrap">{{ appTitle }}</h1>
+        } @else {
+        <span class="text-xl font-bold text-primary">{{ appShortTitle }}</span>
+        }
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 py-3 overflow-y-auto overflow-x-hidden">
+        <ul class="list-none m-0 p-0">
+            @for (item of menuItems; track item.route; let i = $index) {
+            @if (getCurrentSection(i); as section) {
+            <li class="mt-3 mx-2">
+                @if (isOpen) {
+                <span class="block px-3 py-2 text-xs font-semibold text-color-secondary uppercase">{{ section }}</span>
+                }
+            </li>
+            }
+            <li class="my-1 mx-2">
+                @if (isExternalRoute(item.route)) {
+                <!-- Cross-app or external link -->
+                <a href="{{item.route}}"
+                    class="flex align-items-center gap-3 px-3 py-2 text-color no-underline border-round hover:surface-100 transition-colors transition-duration-200 white-space-nowrap">
+                    <i [class]="item.icon" class="text-xl text-center" style="width: 24px;"></i>
+                    @if (isOpen) {
+                    <span class="text-sm font-medium">{{ item.label }}</span>
+                    }
+                </a>
+                } @else {
+                <!-- Same-app link -->
+                <a [routerLink]="item.route" routerLinkActive="bg-primary text-primary-contrast"
+                    [routerLinkActiveOptions]="{ exact: item.route === '/' || item.route.endsWith('/dashboard') }"
+                    class="flex align-items-center gap-3 px-3 py-2 text-color no-underline border-round hover:surface-100 transition-colors transition-duration-200 white-space-nowrap">
+                    <i [class]="item.icon" class="text-xl text-center" style="width: 24px;"></i>
+                    @if (isOpen) {
+                    <span class="text-sm font-medium">{{ item.label }}</span>
+                    }
+                </a>
+                }
+            </li>
+            }
+        </ul>
+    </nav>
+</aside>

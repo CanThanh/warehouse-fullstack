@@ -1,0 +1,95 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-shield"></i> Roles
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Manage system roles</p>
+        </div>
+        <p-button label="Add Role" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(99, 102, 241, 0.15);">
+                        <i class="pi pi-shield text-xl" style="color: #6366f1;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
+                        <span class="block text-500 text-sm">Total Roles</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex gap-3 mb-3">
+        <p-iconfield>
+            <p-inputicon styleClass="pi pi-search"></p-inputicon>
+            <input type="text" pInputText placeholder="Search roles..." (input)="onSearch($event)" />
+        </p-iconfield>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="roles" [loading]="isLoading" [paginator]="true" [rows]="pageSize" [totalRecords]="totalCount"
+            [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Role</th>
+                    <th>Description</th>
+                    <th>Permissions</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-role>
+                <tr>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <div class="flex align-items-center justify-content-center border-round"
+                                style="width: 36px; height: 36px; background: rgba(245, 158, 11, 0.15);">
+                                <i class="pi pi-shield" style="color: #f59e0b;"></i>
+                            </div>
+                            <span class="font-medium">{{ role.name }}</span>
+                        </div>
+                    </td>
+                    <td><span class="text-500">{{ role.description || '-' }}</span></td>
+                    <td>
+                        <p-tag [value]="(role.permissions?.length || 0) + ' permissions'" severity="info"
+                            [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex gap-1 justify-content-center">
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                                (onClick)="showEdit(role)"></p-button>
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                                (onClick)="onDelete(role.id)"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="4" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-shield text-4xl opacity-50"></i>
+                            <span>No roles found</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-role-add (saved)="onSaved()"></app-role-add>
+<app-role-edit (saved)="onSaved()"></app-role-edit>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>
