@@ -340,6 +340,14 @@ MIT License - feel free to use this boilerplate for your projects!
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+## ☕ Sponsor This Project
+
+If you find this project helpful, consider buying me a coffee!
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-F7DF1E?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/thanhcv)
+
+Your support helps me maintain and improve this project. Thank you! 🙏
+
 ## 📧 Support
 
 For issues and questions, please create an issue in the repository.
