@@ -3,7 +3,7 @@
     <div class="surface-card border-round-xl shadow-8 p-5 w-full" style="max-width: 28rem;">
         <!-- Header -->
         <div class="text-center mb-5">
-            <h2 class="text-2xl font-bold text-900 m-0">Create your account</h2>
+            <h2 class="text-2xl font-bold text-900 m-0">Tạo tài khoản</h2>
         </div>
 
         <!-- Form -->
@@ -11,15 +11,15 @@
             <div class="grid">
                 <div class="col-6">
                     <div class="flex flex-column gap-2">
-                        <label for="firstName" class="font-medium text-900">First Name</label>
-                        <input id="firstName" type="text" pInputText formControlName="firstName"
-                            placeholder="First Name" class="w-full" />
+                        <label for="firstName" class="font-medium text-900">Họ</label>
+                        <input id="firstName" type="text" pInputText formControlName="firstName" placeholder="Họ"
+                            class="w-full" />
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="flex flex-column gap-2">
-                        <label for="lastName" class="font-medium text-900">Last Name</label>
-                        <input id="lastName" type="text" pInputText formControlName="lastName" placeholder="Last Name"
+                        <label for="lastName" class="font-medium text-900">Tên</label>
+                        <input id="lastName" type="text" pInputText formControlName="lastName" placeholder="Tên"
                             class="w-full" />
                     </div>
                 </div>
@@ -27,13 +27,13 @@
 
             <div class="flex flex-column gap-2">
                 <label for="email" class="font-medium text-900">Email</label>
-                <input id="email" type="email" pInputText formControlName="email" placeholder="Email address"
+                <input id="email" type="email" pInputText formControlName="email" placeholder="Địa chỉ email"
                     class="w-full" />
             </div>
 
             <div class="flex flex-column gap-2">
-                <label for="password" class="font-medium text-900">Password</label>
-                <p-password id="password" formControlName="password" placeholder="Password (min 6 characters)"
+                <label for="password" class="font-medium text-900">Mật khẩu</label>
+                <p-password id="password" formControlName="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)"
                     [toggleMask]="true" [feedback]="false" styleClass="w-full" inputStyleClass="w-full"></p-password>
             </div>
 
@@ -44,13 +44,13 @@
             <p-message *ngIf="success" severity="success" [text]="success" styleClass="w-full"></p-message>
 
             <!-- Submit Button -->
-            <p-button type="submit" [label]="loading ? 'Creating account...' : 'Create account'"
+            <p-button type="submit" [label]="loading ? 'Đang tạo tài khoản...' : 'Tạo tài khoản'"
                 [disabled]="registerForm.invalid || loading" [loading]="loading" styleClass="w-full"></p-button>
 
             <!-- Login Link -->
             <div class="text-center">
-                <a [routerLink]="loginRoute" class="text-primary no-underline font-medium">Already have an account?
-                    Sign in</a>
+                <a [routerLink]="loginRoute" class="text-primary no-underline font-medium">Đã có tài khoản? Đăng
+                    nhập</a>
             </div>
         </form>
     </div>

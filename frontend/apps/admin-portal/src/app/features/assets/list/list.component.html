@@ -1,0 +1,116 @@
+<div class="surface-ground min-h-screen p-4">
+    <!-- Page Header -->
+    <div class="flex justify-content-between align-items-center p-4 mb-4 border-round"
+        style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+        <div class="text-white">
+            <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
+                <i class="pi pi-box"></i> Quản lý tài sản
+            </h1>
+            <p class="m-0 mt-1 opacity-80 text-sm">Danh sách tài sản của doanh nghiệp</p>
+        </div>
+        <div class="flex gap-2">
+            <p-button label="Xuất Excel" icon="pi pi-file-excel" severity="success" (onClick)="onExport()"></p-button>
+            <p-button label="Thêm tài sản" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid mb-4">
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card>
+                <div class="flex align-items-center gap-3">
+                    <div class="flex align-items-center justify-content-center border-round"
+                        style="width: 48px; height: 48px; background: rgba(59, 130, 246, 0.15);">
+                        <i class="pi pi-box text-xl" style="color: #3b82f6;"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
+                        <span class="block text-500 text-sm">Tổng tài sản</span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="flex gap-3 mb-3 flex-wrap">
+        <p-iconfield>
+            <p-inputicon styleClass="pi pi-search"></p-inputicon>
+            <input type="text" pInputText placeholder="Tìm kiếm tài sản..." (input)="onSearch($event)" />
+        </p-iconfield>
+        <p-select [options]="categories" [(ngModel)]="selectedCategoryId" optionLabel="name" optionValue="id"
+            placeholder="Chọn danh mục" [showClear]="true" (onChange)="onFilterChange()"></p-select>
+        <p-select [options]="departments" [(ngModel)]="selectedDepartmentId" optionLabel="name" optionValue="id"
+            placeholder="Chọn phòng ban" [showClear]="true" (onChange)="onFilterChange()"></p-select>
+    </div>
+
+    <!-- Table -->
+    <p-card>
+        <p-table [value]="assets" [loading]="isLoading" [paginator]="true" [rows]="pageSize" [totalRecords]="totalCount"
+            [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên tài sản</th>
+                    <th>Danh mục</th>
+                    <th>Phòng ban</th>
+                    <th>Nguyên giá</th>
+                    <th>Giá trị còn lại</th>
+                    <th>Trạng thái</th>
+                    <th style="width: 150px;">Thao tác</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-asset>
+                <tr>
+                    <td><span class="font-medium">{{ asset.code }}</span></td>
+                    <td>
+                        <div class="flex align-items-center gap-2">
+                            <div class="flex align-items-center justify-content-center border-round"
+                                style="width: 36px; height: 36px; background: rgba(59, 130, 246, 0.15);">
+                                <i class="pi pi-box" style="color: #3b82f6;"></i>
+                            </div>
+                            <div>
+                                <span class="font-medium block">{{ asset.name }}</span>
+                                <span class="text-500 text-sm">{{ asset.serialNumber || '-' }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="text-500">{{ asset.categoryName || '-' }}</span></td>
+                    <td><span class="text-500">{{ asset.departmentName || '-' }}</span></td>
+                    <td><span class="font-medium">{{ formatCurrency(asset.originalValue) }}</span></td>
+                    <td><span class="font-medium text-primary">{{ formatCurrency(asset.currentValue) }}</span></td>
+                    <td>
+                        <p-tag [value]="getStatusInfo(asset.status).label"
+                            [severity]="$any(getStatusInfo(asset.status).severity)" [rounded]="true"></p-tag>
+                    </td>
+                    <td>
+                        <div class="flex gap-1 justify-content-center">
+                            <p-button icon="pi pi-eye" [rounded]="true" [text]="true" severity="secondary"
+                                pTooltip="Chi tiết" (onClick)="showDetail(asset)"></p-button>
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" pTooltip="Sửa"
+                                (onClick)="showEdit(asset)"></p-button>
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Xóa"
+                                (onClick)="onDelete(asset.id)"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="8" class="text-center p-5">
+                        <div class="flex flex-column align-items-center gap-2 text-500">
+                            <i class="pi pi-box text-4xl opacity-50"></i>
+                            <span>Không tìm thấy tài sản</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+
+<app-asset-add [categories]="categories" [departments]="departments" (saved)="onSaved()"></app-asset-add>
+<app-asset-edit [categories]="categories" [departments]="departments" (saved)="onSaved()"></app-asset-edit>
+<app-asset-detail></app-asset-detail>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="top-right"></p-toast>

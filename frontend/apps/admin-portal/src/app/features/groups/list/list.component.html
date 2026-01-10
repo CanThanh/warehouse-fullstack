@@ -4,11 +4,11 @@
         style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);">
         <div class="text-white">
             <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
-                <i class="pi pi-sitemap"></i> Groups
+                <i class="pi pi-sitemap"></i> Nhóm
             </h1>
-            <p class="m-0 mt-1 opacity-80 text-sm">Manage user groups</p>
+            <p class="m-0 mt-1 opacity-80 text-sm">Quản lý nhóm người dùng</p>
         </div>
-        <p-button label="Add Group" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+        <p-button label="Thêm mới" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
     </div>
 
     <!-- Stats Grid -->
@@ -22,7 +22,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
-                        <span class="block text-500 text-sm">Total Groups</span>
+                        <span class="block text-500 text-sm">Tổng nhóm</span>
                     </div>
                 </div>
             </p-card>
@@ -33,7 +33,7 @@
     <div class="flex gap-3 mb-3">
         <p-iconfield>
             <p-inputicon styleClass="pi pi-search"></p-inputicon>
-            <input type="text" pInputText placeholder="Search groups..." (input)="onSearch($event)" />
+            <input type="text" pInputText placeholder="Tìm kiếm nhóm..." (input)="onSearch($event)" />
         </p-iconfield>
     </div>
 
@@ -43,10 +43,10 @@
             [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>Group</th>
-                    <th>Description</th>
-                    <th>Roles</th>
-                    <th style="width: 120px;">Actions</th>
+                    <th>Nhóm</th>
+                    <th>Mô tả</th>
+                    <th>Vai trò</th>
+                    <th style="width: 120px;">Thao tác</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-group>
@@ -62,13 +62,14 @@
                     </td>
                     <td><span class="text-500">{{ group.description || '-' }}</span></td>
                     <td>
-                        <p-tag [value]="(group.roles?.length || 0) + ' roles'" severity="info" [rounded]="true"></p-tag>
+                        <p-tag [value]="(group.roles?.length || 0) + ' vai trò'" severity="info"
+                            [rounded]="true"></p-tag>
                     </td>
                     <td>
                         <div class="flex gap-1 justify-content-center">
-                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" pTooltip="Sửa"
                                 (onClick)="showEdit(group)"></p-button>
-                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Xóa"
                                 (onClick)="onDelete(group.id)"></p-button>
                         </div>
                     </td>
@@ -79,7 +80,7 @@
                     <td colspan="4" class="text-center p-5">
                         <div class="flex flex-column align-items-center gap-2 text-500">
                             <i class="pi pi-sitemap text-4xl opacity-50"></i>
-                            <span>No groups found</span>
+                            <span>Không tìm thấy nhóm nào</span>
                         </div>
                     </td>
                 </tr>

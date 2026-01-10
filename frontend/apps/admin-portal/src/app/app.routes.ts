@@ -61,7 +61,28 @@ export const appRoutes: Routes = [
             {
                 path: 'user-roles',
                 loadComponent: () => import('./features/user-roles/user-roles.component').then(m => m.UserRolesComponent)
-            }
+            },
+            // Asset Management
+            // {
+            //     path: 'asset-categories',
+            //     loadComponent: () => import('./features/asset-categories/list/list.component').then(m => m.AssetCategoriesListComponent)
+            // },
+            // {
+            //     path: 'departments',
+            //     loadComponent: () => import('./features/departments/list/list.component').then(m => m.DepartmentsListComponent)
+            // },
+            // {
+            //     path: 'assets',
+            //     loadComponent: () => import('./features/assets/list/list.component').then(m => m.AssetsListComponent)
+            // },
+            // {
+            //     path: 'warranty-claims',
+            //     loadComponent: () => import('./features/warranty-claims/list/list.component').then(m => m.WarrantyClaimsListComponent)
+            // },
+            // {
+            //     path: 'asset-reports',
+            //     loadComponent: () => import('./features/asset-reports/asset-reports.component').then(m => m.AssetReportsComponent)
+            // }
         ]
     },
     {

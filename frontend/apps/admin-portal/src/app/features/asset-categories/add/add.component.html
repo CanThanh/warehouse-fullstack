@@ -1,0 +1,48 @@
+<p-dialog header="Thêm danh mục tài sản" [(visible)]="visible" [modal]="true" [style]="{ width: '500px' }">
+    <div class="flex flex-column gap-3 p-3">
+        <div class="flex flex-column gap-2">
+            <label for="code" class="font-medium">Mã danh mục *</label>
+            <input id="code" pInputText [(ngModel)]="formData.code" placeholder="Nhập mã danh mục" />
+        </div>
+        <div class="flex flex-column gap-2">
+            <label for="name" class="font-medium">Tên danh mục *</label>
+            <input id="name" pInputText [(ngModel)]="formData.name" placeholder="Nhập tên danh mục" />
+        </div>
+        <div class="flex flex-column gap-2">
+            <label for="description" class="font-medium">Mô tả</label>
+            <textarea id="description" pTextarea [(ngModel)]="formData.description" rows="3"
+                placeholder="Mô tả danh mục"></textarea>
+        </div>
+        <div class="grid">
+            <div class="col-6">
+                <div class="flex flex-column gap-2">
+                    <label for="usefulLife" class="font-medium">Thời gian sử dụng (tháng)</label>
+                    <p-inputNumber id="usefulLife" [(ngModel)]="formData.defaultUsefulLifeMonths"
+                        [min]="1"></p-inputNumber>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="flex flex-column gap-2">
+                    <label for="depreciationRate" class="font-medium">Tỷ lệ khấu hao (%)</label>
+                    <p-inputNumber id="depreciationRate" [(ngModel)]="formData.depreciationRate" [min]="0" [max]="100"
+                        suffix="%"></p-inputNumber>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label for="method" class="font-medium">Phương pháp khấu hao</label>
+            <p-select id="method" [options]="depreciationMethods" [(ngModel)]="formData.defaultDepreciationMethod"
+                optionLabel="label" optionValue="value"></p-select>
+        </div>
+        <div class="flex align-items-center gap-2">
+            <p-toggleSwitch [(ngModel)]="formData.isActive"></p-toggleSwitch>
+            <label class="font-medium">Hoạt động</label>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button label="Hủy" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+        <p-button label="Lưu" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+            [disabled]="!isValid()"></p-button>
+    </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

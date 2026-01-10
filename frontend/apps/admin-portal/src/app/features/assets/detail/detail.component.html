@@ -1,0 +1,139 @@
+<p-dialog header="Chi tiết tài sản" [(visible)]="visible" [modal]="true" [style]="{ width: '800px' }">
+    <div class="p-3" *ngIf="asset">
+        <p-tabs value="0">
+            <p-tablist>
+                <p-tab value="0">Thông tin chung</p-tab>
+                <p-tab value="1">Khấu hao</p-tab>
+                <p-tab value="2">Mã QR & Barcode</p-tab>
+            </p-tablist>
+            <p-tabpanels>
+                <p-tabpanel value="0">
+                    <div class="grid p-3">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-3">
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-hashtag text-500"></i>
+                                    <span class="text-500">Mã tài sản:</span>
+                                    <span class="font-semibold">{{ asset.code }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-box text-500"></i>
+                                    <span class="text-500">Tên:</span>
+                                    <span class="font-semibold">{{ asset.name }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-th-large text-500"></i>
+                                    <span class="text-500">Danh mục:</span>
+                                    <span>{{ asset.categoryName || '-' }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-building text-500"></i>
+                                    <span class="text-500">Phòng ban:</span>
+                                    <span>{{ asset.departmentName || '-' }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-info-circle text-500"></i>
+                                    <span class="text-500">Trạng thái:</span>
+                                    <p-tag [value]="getStatusInfo(asset.status).label"
+                                        [severity]="$any(getStatusInfo(asset.status).severity)"
+                                        [rounded]="true"></p-tag>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-3">
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-barcode text-500"></i>
+                                    <span class="text-500">Serial:</span>
+                                    <span>{{ asset.serialNumber || '-' }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-cog text-500"></i>
+                                    <span class="text-500">Model:</span>
+                                    <span>{{ asset.model || '-' }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-home text-500"></i>
+                                    <span class="text-500">NSX:</span>
+                                    <span>{{ asset.manufacturer || '-' }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-map-marker text-500"></i>
+                                    <span class="text-500">Vị trí:</span>
+                                    <span>{{ asset.location || '-' }}</span>
+                                </div>
+                                <div class="flex align-items-center gap-2">
+                                    <i class="pi pi-calendar text-500"></i>
+                                    <span class="text-500">Ngày mua:</span>
+                                    <span>{{ formatDate(asset.acquisitionDate) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </p-tabpanel>
+                <p-tabpanel value="1">
+                    <div class="grid p-3">
+                        <div class="col-4">
+                            <div class="surface-100 border-round p-3 text-center">
+                                <span class="block text-500 text-sm mb-2">Nguyên giá</span>
+                                <span class="block text-xl font-bold text-900">{{ formatCurrency(asset.originalValue)
+                                    }}</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="surface-100 border-round p-3 text-center">
+                                <span class="block text-500 text-sm mb-2">Đã khấu hao</span>
+                                <span class="block text-xl font-bold text-orange-500">{{
+                                    formatCurrency(asset.accumulatedDepreciation) }}</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="surface-100 border-round p-3 text-center">
+                                <span class="block text-500 text-sm mb-2">Giá trị còn lại</span>
+                                <span class="block text-xl font-bold text-primary">{{ formatCurrency(asset.currentValue)
+                                    }}</span>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <div class="flex flex-column gap-2">
+                                <div class="flex justify-content-between">
+                                    <span class="text-500">Thời gian sử dụng:</span>
+                                    <span>{{ asset.usefulLifeMonths }} tháng</span>
+                                </div>
+                                <div class="flex justify-content-between">
+                                    <span class="text-500">Phương pháp khấu hao:</span>
+                                    <span>{{ depreciationMethods[asset.depreciationMethod] }}</span>
+                                </div>
+                                <div class="flex justify-content-between">
+                                    <span class="text-500">Tỷ lệ khấu hao:</span>
+                                    <span>{{ asset.depreciationRate }}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </p-tabpanel>
+                <p-tabpanel value="2">
+                    <div class="flex justify-content-center gap-5 p-4">
+                        <div class="text-center">
+                            <h4 class="mb-3">Mã QR</h4>
+                            <div class="surface-100 border-round p-3">
+                                <img [src]="qrCodeUrl" alt="QR Code" style="width: 150px; height: 150px;" />
+                            </div>
+                            <p-button label="In mã QR" icon="pi pi-print" [text]="true" class="mt-2"
+                                (onClick)="printQR()"></p-button>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="mb-3">Barcode</h4>
+                            <div class="surface-100 border-round p-3">
+                                <img [src]="barcodeUrl" alt="Barcode" style="width: 200px; height: 80px;" />
+                            </div>
+                        </div>
+                    </div>
+                </p-tabpanel>
+            </p-tabpanels>
+        </p-tabs>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button label="Đóng" icon="pi pi-times" [text]="true" (onClick)="hide()"></p-button>
+    </ng-template>
+</p-dialog>

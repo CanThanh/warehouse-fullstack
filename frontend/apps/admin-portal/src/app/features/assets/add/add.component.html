@@ -1,0 +1,164 @@
+<p-dialog header="Thêm tài sản mới" [(visible)]="visible" [modal]="true" [style]="{ width: '700px' }">
+    <p-tabs value="0">
+        <p-tablist>
+            <p-tab value="0">Thông tin cơ bản</p-tab>
+            <p-tab value="1">Chi tiết</p-tab>
+            <p-tab value="2">Khấu hao</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+            <p-tabpanel value="0">
+                <div class="flex flex-column gap-3 p-2">
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Mã tài sản *</label>
+                                <input pInputText [(ngModel)]="formData.code" placeholder="Nhập mã tài sản" />
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Tên tài sản *</label>
+                                <input pInputText [(ngModel)]="formData.name" placeholder="Nhập tên tài sản" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Danh mục *</label>
+                                <p-select [options]="categories" [(ngModel)]="formData.categoryId" optionLabel="name"
+                                    optionValue="id" placeholder="Chọn danh mục"></p-select>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Phòng ban *</label>
+                                <p-select [options]="departments" [(ngModel)]="formData.departmentId" optionLabel="name"
+                                    optionValue="id" placeholder="Chọn phòng ban"></p-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Nguyên giá</label>
+                                <p-inputNumber [(ngModel)]="formData.originalValue" mode="currency" currency="VND"
+                                    locale="vi-VN"></p-inputNumber>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Trạng thái</label>
+                                <p-select [options]="statusOptions" [(ngModel)]="formData.status" optionLabel="label"
+                                    optionValue="value"></p-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-column gap-2">
+                        <label class="font-medium">Mô tả</label>
+                        <textarea pTextarea [(ngModel)]="formData.description" rows="2"
+                            placeholder="Mô tả tài sản"></textarea>
+                    </div>
+                </div>
+            </p-tabpanel>
+            <p-tabpanel value="1">
+                <div class="flex flex-column gap-3 p-2">
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Số serial</label>
+                                <input pInputText [(ngModel)]="formData.serialNumber" placeholder="Số serial" />
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Model</label>
+                                <input pInputText [(ngModel)]="formData.model" placeholder="Model" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Nhà sản xuất</label>
+                                <input pInputText [(ngModel)]="formData.manufacturer" placeholder="Nhà sản xuất" />
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Vị trí</label>
+                                <input pInputText [(ngModel)]="formData.location" placeholder="Vị trí đặt" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid">
+                        <div class="col-4">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Số lượng</label>
+                                <p-inputNumber [(ngModel)]="formData.quantity" [min]="1"></p-inputNumber>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Đơn vị</label>
+                                <input pInputText [(ngModel)]="formData.unit" placeholder="Cái, Bộ..." />
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Bảo hành (tháng)</label>
+                                <p-inputNumber [(ngModel)]="formData.warrantyMonths" [min]="0"></p-inputNumber>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Ngày mua</label>
+                                <p-datepicker [(ngModel)]="formData.acquisitionDate"
+                                    dateFormat="dd/mm/yy"></p-datepicker>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Ngày sử dụng</label>
+                                <p-datepicker [(ngModel)]="formData.usageStartDate"
+                                    dateFormat="dd/mm/yy"></p-datepicker>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p-tabpanel>
+            <p-tabpanel value="2">
+                <div class="flex flex-column gap-3 p-2">
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Thời gian sử dụng (tháng)</label>
+                                <p-inputNumber [(ngModel)]="formData.usefulLifeMonths" [min]="1"></p-inputNumber>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label class="font-medium">Phương pháp khấu hao</label>
+                                <p-select [options]="depreciationMethods" [(ngModel)]="formData.depreciationMethod"
+                                    optionLabel="label" optionValue="value"></p-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-column gap-2">
+                        <label class="font-medium">Tỷ lệ khấu hao (%)</label>
+                        <p-inputNumber [(ngModel)]="formData.depreciationRate" [min]="0" [max]="100"
+                            suffix="%"></p-inputNumber>
+                    </div>
+                </div>
+            </p-tabpanel>
+        </p-tabpanels>
+    </p-tabs>
+    <ng-template pTemplate="footer">
+        <p-button label="Hủy" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+        <p-button label="Lưu" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+            [disabled]="!isValid()"></p-button>
+    </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

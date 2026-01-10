@@ -4,14 +4,14 @@
         style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
         <div class="text-white">
             <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
-                <i class="pi pi-warehouse"></i> Inventory
+                <i class="pi pi-warehouse"></i> Tồn kho
             </h1>
-            <p class="m-0 mt-1 opacity-80 text-sm">Track stock levels</p>
+            <p class="m-0 mt-1 opacity-80 text-sm">Theo dõi mức tồn kho</p>
         </div>
         <div class="flex gap-2 flex-wrap">
-            <p-button label="Stock In" icon="pi pi-plus" severity="success" (onClick)="showStockIn()"></p-button>
-            <p-button label="Stock Out" icon="pi pi-minus" severity="danger" (onClick)="showStockOut()"></p-button>
-            <p-button label="Transfer" icon="pi pi-arrow-right-arrow-left" severity="info"
+            <p-button label="Nhập kho" icon="pi pi-plus" severity="success" (onClick)="showStockIn()"></p-button>
+            <p-button label="Xuất kho" icon="pi pi-minus" severity="danger" (onClick)="showStockOut()"></p-button>
+            <p-button label="Chuyển kho" icon="pi pi-arrow-right-arrow-left" severity="info"
                 (onClick)="showTransfer()"></p-button>
         </div>
     </div>
@@ -27,7 +27,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ getTotalItems() }}</span>
-                        <span class="block text-500 text-sm">Total Items</span>
+                        <span class="block text-500 text-sm">Tổng mặt hàng</span>
                     </div>
                 </div>
             </p-card>
@@ -41,7 +41,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ getLowStockCount() }}</span>
-                        <span class="block text-500 text-sm">Low Stock</span>
+                        <span class="block text-500 text-sm">Sắp hết hàng</span>
                     </div>
                 </div>
             </p-card>
@@ -51,7 +51,7 @@
     <!-- Filter Bar -->
     <div class="flex gap-3 mb-3">
         <p-select [options]="warehouses" [(ngModel)]="selectedWarehouse" optionLabel="name" optionValue="id"
-            placeholder="All Warehouses" [showClear]="true" (onChange)="loadData()"></p-select>
+            placeholder="Tất cả kho" [showClear]="true" (onChange)="loadData()"></p-select>
     </div>
 
     <!-- Table -->
@@ -60,12 +60,12 @@
             [paginator]="true" [rows]="10">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>Product</th>
-                    <th>SKU</th>
-                    <th>Warehouse</th>
-                    <th pSortableColumn="quantity">Quantity <p-sortIcon field="quantity"></p-sortIcon></th>
+                    <th>Sản phẩm</th>
+                    <th>Mã SP</th>
+                    <th>Kho</th>
+                    <th pSortableColumn="quantity">Số lượng <p-sortIcon field="quantity"></p-sortIcon></th>
                     <th>Min/Max</th>
-                    <th style="width: 100px;">Status</th>
+                    <th style="width: 100px;">Trạng thái</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-inv>
@@ -105,7 +105,7 @@
                     <td colspan="6" class="text-center p-5">
                         <div class="flex flex-column align-items-center gap-2 text-500">
                             <i class="pi pi-inbox text-4xl opacity-50"></i>
-                            <span>No data</span>
+                            <span>Không có dữ liệu</span>
                         </div>
                     </td>
                 </tr>

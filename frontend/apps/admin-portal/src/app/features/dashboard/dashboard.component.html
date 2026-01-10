@@ -1,8 +1,8 @@
 <div class="surface-ground min-h-screen p-4">
     <!-- Dashboard Header -->
     <div class="mb-4">
-        <h1 class="m-0 text-2xl font-bold text-900">Dashboard</h1>
-        <p class="m-0 mt-1 text-500">Welcome to the Admin Portal</p>
+        <h1 class="m-0 text-2xl font-bold text-900">Tổng quan</h1>
+        <p class="m-0 mt-1 text-500">Chào mừng bạn đến với Hệ thống quản trị</p>
     </div>
 
     <!-- Stats Grid -->
@@ -11,7 +11,7 @@
             <p-card>
                 <div class="flex align-items-center justify-content-between">
                     <div>
-                        <p class="m-0 text-500 text-sm">Total Users</p>
+                        <p class="m-0 text-500 text-sm">Người dùng</p>
                         <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
                     </div>
                     <div class="flex align-items-center justify-content-center border-round"
@@ -26,7 +26,7 @@
             <p-card>
                 <div class="flex align-items-center justify-content-between">
                     <div>
-                        <p class="m-0 text-500 text-sm">Total Roles</p>
+                        <p class="m-0 text-500 text-sm">Vai trò</p>
                         <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
                     </div>
                     <div class="flex align-items-center justify-content-center border-round"
@@ -41,7 +41,7 @@
             <p-card>
                 <div class="flex align-items-center justify-content-between">
                     <div>
-                        <p class="m-0 text-500 text-sm">Total Groups</p>
+                        <p class="m-0 text-500 text-sm">Nhóm</p>
                         <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
                     </div>
                     <div class="flex align-items-center justify-content-center border-round"
@@ -56,7 +56,7 @@
             <p-card>
                 <div class="flex align-items-center justify-content-between">
                     <div>
-                        <p class="m-0 text-500 text-sm">Menu Items</p>
+                        <p class="m-0 text-500 text-sm">Menu</p>
                         <p class="m-0 mt-1 text-2xl font-bold text-900">-</p>
                     </div>
                     <div class="flex align-items-center justify-content-center border-round"
@@ -70,35 +70,35 @@
 
     <!-- Quick Actions -->
     <p-card styleClass="mb-4">
-        <ng-template pTemplate="title">Quick Actions</ng-template>
+        <ng-template pTemplate="title">Thao tác nhanh</ng-template>
         <ng-template pTemplate="content">
             <div class="grid">
                 <div class="col-6 md:col-3">
                     <a routerLink="/admin/users"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-user-plus text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Manage Users</span>
+                        <span class="font-medium text-sm">Quản lý người dùng</span>
                     </a>
                 </div>
                 <div class="col-6 md:col-3">
                     <a routerLink="/admin/roles"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-shield text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Manage Roles</span>
+                        <span class="font-medium text-sm">Quản lý vai trò</span>
                     </a>
                 </div>
                 <div class="col-6 md:col-3">
                     <a routerLink="/admin/groups"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-sitemap text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Manage Groups</span>
+                        <span class="font-medium text-sm">Quản lý nhóm</span>
                     </a>
                 </div>
                 <div class="col-6 md:col-3">
                     <a routerLink="/admin/menus"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-list text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Manage Menus</span>
+                        <span class="font-medium text-sm">Quản lý menu</span>
                     </a>
                 </div>
             </div>
@@ -107,35 +107,35 @@
 
     <!-- Warehouse Section -->
     <p-card>
-        <ng-template pTemplate="title">Warehouse Quick Actions</ng-template>
+        <ng-template pTemplate="title">Quản lý kho</ng-template>
         <ng-template pTemplate="content">
             <div class="grid">
                 <div class="col-6 md:col-3">
-                    <a routerLink="/admin/warehouse/warehouses"
+                    <a routerLink="/warehouse/warehouses"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-building text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Warehouses</span>
+                        <span class="font-medium text-sm">Kho hàng</span>
                     </a>
                 </div>
                 <div class="col-6 md:col-3">
-                    <a routerLink="/admin/warehouse/products"
+                    <a routerLink="/warehouse/products"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-box text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Products</span>
+                        <span class="font-medium text-sm">Sản phẩm</span>
                     </a>
                 </div>
                 <div class="col-6 md:col-3">
-                    <a routerLink="/admin/warehouse/categories"
+                    <a routerLink="/warehouse/categories"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-tags text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Categories</span>
+                        <span class="font-medium text-sm">Danh mục</span>
                     </a>
                 </div>
                 <div class="col-6 md:col-3">
-                    <a routerLink="/admin/warehouse/inventory"
+                    <a routerLink="/warehouse/inventory"
                         class="flex flex-column align-items-center justify-content-center gap-2 p-4 border-round surface-card hover:surface-100 no-underline text-color transition-colors transition-duration-150 cursor-pointer border-1 surface-border">
                         <i class="pi pi-chart-bar text-2xl text-primary"></i>
-                        <span class="font-medium text-sm">Inventory</span>
+                        <span class="font-medium text-sm">Tồn kho</span>
                     </a>
                 </div>
             </div>

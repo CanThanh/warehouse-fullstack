@@ -1,0 +1,55 @@
+<p-dialog header="Thêm phòng ban" [(visible)]="visible" [modal]="true" [style]="{ width: '550px' }">
+    <div class="flex flex-column gap-3 p-3">
+        <div class="grid">
+            <div class="col-6">
+                <div class="flex flex-column gap-2">
+                    <label for="code" class="font-medium">Mã phòng ban *</label>
+                    <input id="code" pInputText [(ngModel)]="formData.code" placeholder="Nhập mã" />
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="flex flex-column gap-2">
+                    <label for="name" class="font-medium">Tên phòng ban *</label>
+                    <input id="name" pInputText [(ngModel)]="formData.name" placeholder="Nhập tên" />
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label for="description" class="font-medium">Mô tả</label>
+            <textarea id="description" pTextarea [(ngModel)]="formData.description" rows="2"
+                placeholder="Mô tả phòng ban"></textarea>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label for="address" class="font-medium">Địa chỉ</label>
+            <input id="address" pInputText [(ngModel)]="formData.address" placeholder="Nhập địa chỉ" />
+        </div>
+        <div class="grid">
+            <div class="col-6">
+                <div class="flex flex-column gap-2">
+                    <label for="phone" class="font-medium">Số điện thoại</label>
+                    <input id="phone" pInputText [(ngModel)]="formData.phoneNumber" placeholder="Nhập SĐT" />
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="flex flex-column gap-2">
+                    <label for="email" class="font-medium">Email</label>
+                    <input id="email" pInputText [(ngModel)]="formData.email" placeholder="Nhập email" />
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label for="manager" class="font-medium">Người quản lý</label>
+            <input id="manager" pInputText [(ngModel)]="formData.managerName" placeholder="Tên người quản lý" />
+        </div>
+        <div class="flex align-items-center gap-2">
+            <p-toggleSwitch [(ngModel)]="formData.isActive"></p-toggleSwitch>
+            <label class="font-medium">Hoạt động</label>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button label="Hủy" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+        <p-button label="Lưu" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+            [disabled]="!isValid()"></p-button>
+    </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

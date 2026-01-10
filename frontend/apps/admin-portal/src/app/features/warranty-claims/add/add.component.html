@@ -1,0 +1,28 @@
+<p-dialog header="Thêm yêu cầu bảo hành" [(visible)]="visible" [modal]="true" [style]="{ width: '500px' }">
+    <div class="flex flex-column gap-3 p-3">
+        <div class="flex flex-column gap-2">
+            <label class="font-medium">Tài sản *</label>
+            <p-select [options]="assets" [(ngModel)]="formData.assetId" optionLabel="name" optionValue="id"
+                placeholder="Chọn tài sản" [filter]="true"></p-select>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label class="font-medium">Mô tả sự cố *</label>
+            <textarea pTextarea [(ngModel)]="formData.issueDescription" rows="3"
+                placeholder="Mô tả chi tiết sự cố"></textarea>
+        </div>
+        <div class="flex flex-column gap-2">
+            <label class="font-medium">Đơn vị bảo hành</label>
+            <input pInputText [(ngModel)]="formData.serviceProvider" placeholder="Tên đơn vị bảo hành" />
+        </div>
+        <div class="flex flex-column gap-2">
+            <label class="font-medium">Ghi chú</label>
+            <textarea pTextarea [(ngModel)]="formData.notes" rows="2" placeholder="Ghi chú thêm"></textarea>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button label="Hủy" icon="pi pi-times" [text]="true" (onClick)="onCancel()"></p-button>
+        <p-button label="Lưu" icon="pi pi-check" (onClick)="onSave()" [loading]="saving"
+            [disabled]="!isValid()"></p-button>
+    </ng-template>
+</p-dialog>
+<p-toast position="top-right"></p-toast>

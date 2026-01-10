@@ -4,11 +4,11 @@
         style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
         <div class="text-white">
             <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
-                <i class="pi pi-box"></i> Products
+                <i class="pi pi-box"></i> Sản phẩm
             </h1>
-            <p class="m-0 mt-1 opacity-80 text-sm">Manage product catalog</p>
+            <p class="m-0 mt-1 opacity-80 text-sm">Quản lý danh mục sản phẩm</p>
         </div>
-        <p-button label="Add Product" icon="pi pi-plus" severity="success" (onClick)="showAddDialog()"></p-button>
+        <p-button label="Thêm mới" icon="pi pi-plus" severity="success" (onClick)="showAddDialog()"></p-button>
     </div>
 
     <!-- Stats Grid -->
@@ -22,7 +22,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ getActiveCount() }}</span>
-                        <span class="block text-500 text-sm">Active</span>
+                        <span class="block text-500 text-sm">Hoạt động</span>
                     </div>
                 </div>
             </p-card>
@@ -36,7 +36,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ getInactiveCount() }}</span>
-                        <span class="block text-500 text-sm">Inactive</span>
+                        <span class="block text-500 text-sm">Vô hiệu</span>
                     </div>
                 </div>
             </p-card>
@@ -50,7 +50,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ products.length }}</span>
-                        <span class="block text-500 text-sm">Total</span>
+                        <span class="block text-500 text-sm">Tổng cộng</span>
                     </div>
                 </div>
             </p-card>
@@ -65,18 +65,18 @@
                 <div class="flex gap-3">
                     <span class="p-input-icon-left">
                         <i class="pi pi-search"></i>
-                        <input pInputText type="text" (input)="onSearch($event)" placeholder="Search..." />
+                        <input pInputText type="text" (input)="onSearch($event)" placeholder="Tìm kiếm..." />
                     </span>
                 </div>
             </ng-template>
             <ng-template pTemplate="header">
                 <tr>
-                    <th pSortableColumn="sku">SKU <p-sortIcon field="sku"></p-sortIcon></th>
-                    <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
-                    <th>Category</th>
-                    <th pSortableColumn="unitPrice">Price <p-sortIcon field="unitPrice"></p-sortIcon></th>
-                    <th style="width: 100px;">Status</th>
-                    <th style="width: 120px;">Actions</th>
+                    <th pSortableColumn="sku">Mã SP <p-sortIcon field="sku"></p-sortIcon></th>
+                    <th pSortableColumn="name">Tên <p-sortIcon field="name"></p-sortIcon></th>
+                    <th>Danh mục</th>
+                    <th pSortableColumn="unitPrice">Đơn giá <p-sortIcon field="unitPrice"></p-sortIcon></th>
+                    <th style="width: 100px;">Trạng thái</th>
+                    <th style="width: 120px;">Thao tác</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-item>
@@ -97,14 +97,14 @@
                     <td><span class="font-semibold text-green-600">{{ item.unitPrice | currency:'VND':'symbol':'1.0-0'
                             }}</span></td>
                     <td>
-                        <p-tag [value]="item.isActive ? 'Active' : 'Inactive'"
+                        <p-tag [value]="item.isActive ? 'Hoạt động' : 'Vô hiệu'"
                             [severity]="item.isActive ? 'success' : 'danger'" [rounded]="true"></p-tag>
                     </td>
                     <td>
                         <div class="flex gap-1 justify-content-center">
-                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" pTooltip="Sửa"
                                 (onClick)="showEditDialog(item)"></p-button>
-                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Xóa"
                                 (onClick)="onDelete(item.id)"></p-button>
                         </div>
                     </td>
@@ -115,7 +115,7 @@
                     <td colspan="6" class="text-center p-5">
                         <div class="flex flex-column align-items-center gap-2 text-500">
                             <i class="pi pi-inbox text-4xl opacity-50"></i>
-                            <span>No data</span>
+                            <span>Không có dữ liệu</span>
                         </div>
                     </td>
                 </tr>

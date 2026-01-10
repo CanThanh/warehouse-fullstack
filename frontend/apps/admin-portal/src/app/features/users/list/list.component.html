@@ -4,11 +4,11 @@
         style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">
         <div class="text-white">
             <h1 class="m-0 text-2xl font-bold flex align-items-center gap-2">
-                <i class="pi pi-users"></i> Users
+                <i class="pi pi-users"></i> Người dùng
             </h1>
-            <p class="m-0 mt-1 opacity-80 text-sm">Manage user accounts</p>
+            <p class="m-0 mt-1 opacity-80 text-sm">Quản lý tài khoản người dùng</p>
         </div>
-        <p-button label="Add User" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
+        <p-button label="Thêm mới" icon="pi pi-plus" (onClick)="showAdd()"></p-button>
     </div>
 
     <!-- Stats Grid -->
@@ -22,7 +22,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ totalCount }}</span>
-                        <span class="block text-500 text-sm">Total Users</span>
+                        <span class="block text-500 text-sm">Tổng người dùng</span>
                     </div>
                 </div>
             </p-card>
@@ -36,7 +36,7 @@
                     </div>
                     <div>
                         <span class="block text-2xl font-bold text-900">{{ getActiveCount() }}</span>
-                        <span class="block text-500 text-sm">Active</span>
+                        <span class="block text-500 text-sm">Đang hoạt động</span>
                     </div>
                 </div>
             </p-card>
@@ -47,7 +47,7 @@
     <div class="flex gap-3 mb-3">
         <p-iconfield>
             <p-inputicon styleClass="pi pi-search"></p-inputicon>
-            <input type="text" pInputText placeholder="Search users..." (input)="onSearch($event)" />
+            <input type="text" pInputText placeholder="Tìm kiếm người dùng..." (input)="onSearch($event)" />
         </p-iconfield>
     </div>
 
@@ -57,11 +57,11 @@
             [lazy]="true" (onLazyLoad)="onLazyLoad($event)" styleClass="p-datatable-striped" [rowHover]="true">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>User</th>
+                    <th>Người dùng</th>
                     <th>Email</th>
-                    <th>Roles</th>
-                    <th style="width: 100px;">Status</th>
-                    <th style="width: 120px;">Actions</th>
+                    <th>Vai trò</th>
+                    <th style="width: 100px;">Trạng thái</th>
+                    <th style="width: 120px;">Thao tác</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-user>
@@ -81,16 +81,16 @@
                         </div>
                     </td>
                     <td>
-                        <p-tag [value]="user.isActive ? 'Active' : 'Inactive'"
+                        <p-tag [value]="user.isActive ? 'Hoạt động' : 'Vô hiệu'"
                             [severity]="user.isActive ? 'success' : 'danger'" [rounded]="true"></p-tag>
                     </td>
                     <td>
                         <div class="flex gap-1 justify-content-center">
                             <p-button icon="pi pi-shield" [rounded]="true" [text]="true" severity="secondary"
                                 pTooltip="Phân quyền" (onClick)="showPermissions(user)"></p-button>
-                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                            <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" pTooltip="Sửa"
                                 (onClick)="showEdit(user)"></p-button>
-                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                            <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Xóa"
                                 (onClick)="onDelete(user.id)"></p-button>
                         </div>
                     </td>
@@ -101,7 +101,7 @@
                     <td colspan="5" class="text-center p-5">
                         <div class="flex flex-column align-items-center gap-2 text-500">
                             <i class="pi pi-users text-4xl opacity-50"></i>
-                            <span>No users found</span>
+                            <span>Không tìm thấy người dùng nào</span>
                         </div>
                     </td>
                 </tr>

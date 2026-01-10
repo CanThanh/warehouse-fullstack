@@ -3,20 +3,20 @@
     <div class="surface-card border-round-xl shadow-8 p-5 w-full" style="max-width: 28rem;">
         <!-- Header -->
         <div class="text-center mb-5">
-            <h2 class="text-2xl font-bold text-900 m-0">Sign in to your account</h2>
+            <h2 class="text-2xl font-bold text-900 m-0">Đăng nhập</h2>
         </div>
 
         <!-- Form -->
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
             <div class="flex flex-column gap-2">
                 <label for="email" class="font-medium text-900">Email</label>
-                <input id="email" type="email" pInputText formControlName="email" placeholder="Email address"
+                <input id="email" type="email" pInputText formControlName="email" placeholder="Địa chỉ email"
                     class="w-full" />
             </div>
 
             <div class="flex flex-column gap-2">
-                <label for="password" class="font-medium text-900">Password</label>
-                <p-password id="password" formControlName="password" placeholder="Password" [toggleMask]="true"
+                <label for="password" class="font-medium text-900">Mật khẩu</label>
+                <p-password id="password" formControlName="password" placeholder="Mật khẩu" [toggleMask]="true"
                     [feedback]="false" styleClass="w-full" inputStyleClass="w-full"></p-password>
             </div>
 
@@ -25,18 +25,18 @@
 
             <!-- Forgot Password Link -->
             <div class="text-right">
-                <a [routerLink]="forgotPasswordRoute" class="text-primary no-underline font-medium text-sm">Forgot your
-                    password?</a>
+                <a [routerLink]="forgotPasswordRoute" class="text-primary no-underline font-medium text-sm">Quên mật
+                    khẩu?</a>
             </div>
 
             <!-- Submit Button -->
-            <p-button type="submit" [label]="loading ? 'Signing in...' : 'Sign in'"
+            <p-button type="submit" [label]="loading ? 'Đang đăng nhập...' : 'Đăng nhập'"
                 [disabled]="loginForm.invalid || loading" [loading]="loading" styleClass="w-full"></p-button>
 
             <!-- Register Link -->
             <div class="text-center">
-                <a [routerLink]="registerRoute" class="text-primary no-underline font-medium">Don't have an account?
-                    Sign up</a>
+                <a [routerLink]="registerRoute" class="text-primary no-underline font-medium">Chưa có tài khoản? Đăng
+                    ký</a>
             </div>
         </form>
     </div>

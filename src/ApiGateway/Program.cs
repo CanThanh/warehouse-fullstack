@@ -7,6 +7,7 @@ using Identity.Data;
 using Authorization.Data;
 using Authorization.Services;
 using Warehouse.Data;
+using Asset.Data;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -67,6 +68,9 @@ builder.Services.AddDbContext<AuthorizationDbContext>(options =>
     options.UseMySql(connectionString, serverVersion));
 
 builder.Services.AddDbContext<WarehouseDbContext>(options =>
+    options.UseMySql(connectionString, serverVersion));
+
+builder.Services.AddDbContext<AssetDbContext>(options =>
     options.UseMySql(connectionString, serverVersion));
 
 // Add Redis Cache
@@ -217,6 +221,15 @@ app.MapGroup("/api/warehouse/warehouses").MapWarehousesEndpoints().RequireAuthor
 app.MapGroup("/api/warehouse/products").MapProductsEndpoints().RequireAuthorization();
 app.MapGroup("/api/warehouse/categories").MapCategoriesEndpoints().RequireAuthorization();
 app.MapGroup("/api/warehouse/inventory").MapInventoryEndpoints().RequireAuthorization();
+
+// Asset routes
+app.MapGroup("/api/asset/categories").MapAssetCategoriesEndpoints().RequireAuthorization();
+app.MapGroup("/api/asset/departments").MapAssetDepartmentsEndpoints().RequireAuthorization();
+app.MapGroup("/api/asset/assets").MapAssetsEndpoints().RequireAuthorization();
+app.MapGroup("/api/asset/warranty").MapWarrantyEndpoints().RequireAuthorization();
+app.MapGroup("/api/asset/reports").MapAssetReportsEndpoints().RequireAuthorization();
+app.MapGroup("/api/asset/excel").MapExcelEndpoints().RequireAuthorization();
+app.MapGroup("/api/asset/barcode").MapBarcodeEndpoints().RequireAuthorization();
 
 app.Run();
 
@@ -842,5 +855,275 @@ public static class InventoryEndpoints
     }
 }
 
+// Asset Categories endpoints
+public static class AssetCategoriesEndpoints
+{
+    public static RouteGroupBuilder MapAssetCategoriesEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/", async (int pageNumber, int pageSize, string? searchTerm, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Categories.GetAssetCategoriesQuery(pageNumber, pageSize, searchTerm);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetAssetCategories").WithTags("AssetCategories");
 
+        group.MapPost("/", async (Asset.Features.Categories.CreateAssetCategoryCommand command, MediatR.IMediator mediator) =>
+        {
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Created($"/api/asset/categories/{result.Value.Id}", result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("CreateAssetCategory").WithTags("AssetCategories");
 
+        group.MapPut("/{id}", async (Guid id, Asset.Features.Categories.UpdateAssetCategoryCommand command, MediatR.IMediator mediator) =>
+        {
+            if (id != command.Id) return Results.BadRequest(new { error = "ID mismatch" });
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("UpdateAssetCategory").WithTags("AssetCategories");
+
+        group.MapDelete("/{id}", async (Guid id, MediatR.IMediator mediator) =>
+        {
+            var command = new Asset.Features.Categories.DeleteAssetCategoryCommand(id);
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.NoContent() : Results.BadRequest(new { error = result.Error });
+        }).WithName("DeleteAssetCategory").WithTags("AssetCategories");
+
+        return group;
+    }
+}
+
+// Asset Departments endpoints
+public static class AssetDepartmentsEndpoints
+{
+    public static RouteGroupBuilder MapAssetDepartmentsEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/", async (int pageNumber, int pageSize, string? searchTerm, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Departments.GetDepartmentsQuery(pageNumber, pageSize, searchTerm);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetDepartments").WithTags("Departments");
+
+        group.MapPost("/", async (Asset.Features.Departments.CreateDepartmentCommand command, MediatR.IMediator mediator) =>
+        {
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Created($"/api/asset/departments/{result.Value.Id}", result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("CreateDepartment").WithTags("Departments");
+
+        group.MapPut("/{id}", async (Guid id, Asset.Features.Departments.UpdateDepartmentCommand command, MediatR.IMediator mediator) =>
+        {
+            if (id != command.Id) return Results.BadRequest(new { error = "ID mismatch" });
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("UpdateDepartment").WithTags("Departments");
+
+        group.MapDelete("/{id}", async (Guid id, MediatR.IMediator mediator) =>
+        {
+            var command = new Asset.Features.Departments.DeleteDepartmentCommand(id);
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.NoContent() : Results.BadRequest(new { error = result.Error });
+        }).WithName("DeleteDepartment").WithTags("Departments");
+
+        return group;
+    }
+}
+
+// Assets endpoints
+public static class AssetsEndpoints
+{
+    public static RouteGroupBuilder MapAssetsEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/", async (int pageNumber, int pageSize, string? searchTerm, Guid? categoryId, Guid? departmentId, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Assets.GetAssetsQuery(pageNumber, pageSize, searchTerm, categoryId, departmentId);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetAssets").WithTags("Assets");
+
+        group.MapGet("/{id}", async (Guid id, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Assets.GetAssetByIdQuery(id);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.NotFound(new { error = result.Error });
+        }).WithName("GetAssetById").WithTags("Assets");
+
+        group.MapPost("/", async (Asset.Features.Assets.CreateAssetCommand command, MediatR.IMediator mediator) =>
+        {
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Created($"/api/asset/assets/{result.Value.Id}", result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("CreateAsset").WithTags("Assets");
+
+        group.MapPut("/{id}", async (Guid id, Asset.Features.Assets.UpdateAssetCommand command, MediatR.IMediator mediator) =>
+        {
+            if (id != command.Id) return Results.BadRequest(new { error = "ID mismatch" });
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("UpdateAsset").WithTags("Assets");
+
+        group.MapDelete("/{id}", async (Guid id, MediatR.IMediator mediator) =>
+        {
+            var command = new Asset.Features.Assets.DeleteAssetCommand(id);
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.NoContent() : Results.BadRequest(new { error = result.Error });
+        }).WithName("DeleteAsset").WithTags("Assets");
+
+        return group;
+    }
+}
+
+// Warranty endpoints
+public static class WarrantyEndpoints
+{
+    public static RouteGroupBuilder MapWarrantyEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/", async (int pageNumber, int pageSize, string? searchTerm, Guid? assetId, Asset.Entities.WarrantyClaimStatus? status, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Warranty.GetWarrantyClaimsQuery(pageNumber, pageSize, searchTerm, assetId, status);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetWarrantyClaims").WithTags("Warranty");
+
+        group.MapPost("/", async (Asset.Features.Warranty.CreateWarrantyClaimCommand command, MediatR.IMediator mediator) =>
+        {
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Created($"/api/asset/warranty/{result.Value.Id}", result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("CreateWarrantyClaim").WithTags("Warranty");
+
+        group.MapPut("/{id}", async (Guid id, Asset.Features.Warranty.UpdateWarrantyClaimCommand command, MediatR.IMediator mediator) =>
+        {
+            if (id != command.Id) return Results.BadRequest(new { error = "ID mismatch" });
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("UpdateWarrantyClaim").WithTags("Warranty");
+
+        group.MapGet("/expiring", async (int daysUntilExpiry, int pageNumber, int pageSize, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Warranty.GetExpiringWarrantyAssetsQuery(daysUntilExpiry, pageNumber, pageSize);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetExpiringWarrantyAssets").WithTags("Warranty");
+
+        return group;
+    }
+}
+
+// Asset Reports endpoints
+public static class AssetReportsEndpoints
+{
+    public static RouteGroupBuilder MapAssetReportsEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/dashboard", async (MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Reports.GetAssetDashboardQuery();
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetAssetDashboard").WithTags("AssetReports");
+
+        group.MapGet("/depreciation", async (int? year, Guid? categoryId, Guid? departmentId, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Reports.GetDepreciationReportQuery(year, categoryId, departmentId);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetDepreciationReport").WithTags("AssetReports");
+
+        group.MapGet("/value-by-category", async (MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Reports.GetAssetValueByCategoryQuery();
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetAssetValueByCategory").WithTags("AssetReports");
+
+        group.MapGet("/value-by-department", async (MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Reports.GetAssetValueByDepartmentQuery();
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetAssetValueByDepartment").WithTags("AssetReports");
+
+        return group;
+    }
+}
+
+// Excel endpoints
+public static class ExcelEndpoints
+{
+    public static RouteGroupBuilder MapExcelEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/export", async (Guid? categoryId, Guid? departmentId, Asset.Entities.AssetStatus? status, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Excel.ExportAssetsToExcelQuery(categoryId, departmentId, status);
+            var result = await mediator.Send(query);
+            return result.IsSuccess 
+                ? Results.File(result.Value.FileContent, result.Value.ContentType, result.Value.FileName)
+                : Results.BadRequest(new { error = result.Error });
+        }).WithName("ExportAssetsToExcel").WithTags("Excel");
+
+        group.MapGet("/template", async (MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Excel.GetImportTemplateQuery();
+            var result = await mediator.Send(query);
+            return result.IsSuccess 
+                ? Results.File(result.Value.FileContent, result.Value.ContentType, result.Value.FileName)
+                : Results.BadRequest(new { error = result.Error });
+        }).WithName("GetImportTemplate").WithTags("Excel");
+
+        group.MapPost("/import", async (HttpRequest request, MediatR.IMediator mediator) =>
+        {
+            var form = await request.ReadFormAsync();
+            var file = form.Files.GetFile("file");
+            if (file == null) return Results.BadRequest(new { error = "No file uploaded" });
+
+            using var stream = new MemoryStream();
+            await file.CopyToAsync(stream);
+            
+            var validateOnly = form.ContainsKey("validateOnly") && form["validateOnly"] == "true";
+            var command = new Asset.Features.Excel.ImportAssetsFromExcelCommand(stream.ToArray(), validateOnly);
+            var result = await mediator.Send(command);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
+        }).WithName("ImportAssetsFromExcel").WithTags("Excel").DisableAntiforgery();
+
+        return group;
+    }
+}
+
+// Barcode endpoints
+public static class BarcodeEndpoints
+{
+    public static RouteGroupBuilder MapBarcodeEndpoints(this RouteGroupBuilder group)
+    {
+        group.MapGet("/qr/{id}", async (Guid id, int? size, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Barcode.GenerateQRCodeQuery(id, size ?? 300);
+            var result = await mediator.Send(query);
+            return result.IsSuccess 
+                ? Results.File(result.Value.ImageData, result.Value.ContentType)
+                : Results.BadRequest(new { error = result.Error });
+        }).WithName("GenerateQRCode").WithTags("Barcode");
+
+        group.MapGet("/barcode/{id}", async (Guid id, int? size, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Barcode.GenerateBarcodeQuery(id, size ?? 8);
+            var result = await mediator.Send(query);
+            return result.IsSuccess 
+                ? Results.File(result.Value.ImageData, result.Value.ContentType)
+                : Results.BadRequest(new { error = result.Error });
+        }).WithName("GenerateBarcode").WithTags("Barcode");
+
+        group.MapGet("/label/{id}", async (Guid id, int? size, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Barcode.GeneratePrintLabelQuery(id, size ?? 10);
+            var result = await mediator.Send(query);
+            return result.IsSuccess 
+                ? Results.Ok(result.Value)
+                : Results.BadRequest(new { error = result.Error });
+        }).WithName("GeneratePrintLabel").WithTags("Barcode");
+
+        group.MapGet("/lookup/{code}", async (string code, MediatR.IMediator mediator) =>
+        {
+            var query = new Asset.Features.Barcode.LookupAssetByCodeQuery(code);
+            var result = await mediator.Send(query);
+            return result.IsSuccess ? Results.Ok(result.Value) : Results.NotFound(new { error = result.Error });
+        }).WithName("LookupAssetByCode").WithTags("Barcode");
+
+        return group;
+    }
+}
