@@ -23,6 +23,11 @@
           {
             "glob": "**/*",
             "input": "apps/warehouse-portal/public"
+          },
+          {
+            "glob": "web.config",
+            "input": "apps/warehouse-portal/src",
+            "output": "/"
           }
         ],
         "styles": [
@@ -57,6 +62,9 @@
     "serve": {
       "continuous": true,
       "executor": "@angular/build:dev-server",
+      "options": {
+        "proxyConfig": "apps/warehouse-portal/proxy.conf.json"
+      },
       "configurations": {
         "production": {
           "buildTarget": "warehouse-portal:build:production"

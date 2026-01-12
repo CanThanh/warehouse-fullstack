@@ -116,16 +116,26 @@
                     <div class="flex justify-content-center gap-5 p-4">
                         <div class="text-center">
                             <h4 class="mb-3">Mã QR</h4>
-                            <div class="surface-100 border-round p-3">
-                                <img [src]="qrCodeUrl" alt="QR Code" style="width: 150px; height: 150px;" />
+                            <div class="surface-100 border-round p-3" style="min-width: 150px; min-height: 150px;">
+                                <img *ngIf="qrCodeUrl" [src]="qrCodeUrl" alt="QR Code"
+                                    style="width: 150px; height: 150px;" />
+                                <div *ngIf="!qrCodeUrl" class="flex align-items-center justify-content-center"
+                                    style="width: 150px; height: 150px;">
+                                    <i class="pi pi-spin pi-spinner text-2xl text-500"></i>
+                                </div>
                             </div>
                             <p-button label="In mã QR" icon="pi pi-print" [text]="true" class="mt-2"
-                                (onClick)="printQR()"></p-button>
+                                (onClick)="printQR()" [disabled]="!qrCodeUrl"></p-button>
                         </div>
                         <div class="text-center">
                             <h4 class="mb-3">Barcode</h4>
-                            <div class="surface-100 border-round p-3">
-                                <img [src]="barcodeUrl" alt="Barcode" style="width: 200px; height: 80px;" />
+                            <div class="surface-100 border-round p-3" style="min-width: 200px; min-height: 80px;">
+                                <img *ngIf="barcodeUrl" [src]="barcodeUrl" alt="Barcode"
+                                    style="width: 200px; height: 80px;" />
+                                <div *ngIf="!barcodeUrl" class="flex align-items-center justify-content-center"
+                                    style="width: 200px; height: 80px;">
+                                    <i class="pi pi-spin pi-spinner text-2xl text-500"></i>
+                                </div>
                             </div>
                         </div>
                     </div>

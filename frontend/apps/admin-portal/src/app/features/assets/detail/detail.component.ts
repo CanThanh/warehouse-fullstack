@@ -28,9 +28,29 @@ export class AssetDetailComponent {
 
     show(asset: Asset) {
         this.asset = asset;
-        this.qrCodeUrl = this.service.getQRCodeUrl(asset.id);
-        this.barcodeUrl = this.service.getBarcodeUrl(asset.id);
         this.visible = true;
+        this.loadImages(asset.id);
+    }
+
+    private loadImages(assetId: string) {
+        this.qrCodeUrl = '';
+        this.barcodeUrl = '';
+
+        this.service.getQRCode(assetId).subscribe({
+            next: (blob) => this.blobToDataUrl(blob, url => this.qrCodeUrl = url),
+            error: () => this.qrCodeUrl = ''
+        });
+
+        this.service.getBarcode(assetId).subscribe({
+            next: (blob) => this.blobToDataUrl(blob, url => this.barcodeUrl = url),
+            error: () => this.barcodeUrl = ''
+        });
+    }
+
+    private blobToDataUrl(blob: Blob, callback: (url: string) => void) {
+        const reader = new FileReader();
+        reader.onloadend = () => callback(reader.result as string);
+        reader.readAsDataURL(blob);
     }
 
     hide() { this.visible = false; }

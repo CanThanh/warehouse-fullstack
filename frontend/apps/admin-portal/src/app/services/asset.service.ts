@@ -252,12 +252,18 @@ export class AssetService {
     }
 
     // Barcode
-    getQRCodeUrl(assetId: string, size = 10): string {
-        return `${this.baseUrl}/barcode/qr/${assetId}?size=${size}`;
+    getQRCode(assetId: string, size = 10): Observable<Blob> {
+        return this.http.get(`${this.baseUrl}/barcode/qr/${assetId}`, {
+            params: new HttpParams().set('size', size),
+            responseType: 'blob'
+        });
     }
 
-    getBarcodeUrl(assetId: string, size = 8): string {
-        return `${this.baseUrl}/barcode/barcode/${assetId}?size=${size}`;
+    getBarcode(assetId: string, size = 8): Observable<Blob> {
+        return this.http.get(`${this.baseUrl}/barcode/barcode/${assetId}`, {
+            params: new HttpParams().set('size', size),
+            responseType: 'blob'
+        });
     }
 
     lookupByCode(code: string): Observable<any> {

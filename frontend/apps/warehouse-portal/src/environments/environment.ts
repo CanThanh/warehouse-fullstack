@@ -1,4 +1,6 @@
 export const environment = {
     production: false,
-    apiUrl: 'https://localhost:7051/api'
+    // --- API URL: Uncomment ONE line below ---
+    apiUrl: 'https://localhost:7051/api'  // ← LOCAL DEBUG
+    // apiUrl: 'https://qlts-api.adp-p.com/api'  // ← PRODUCTION
 };

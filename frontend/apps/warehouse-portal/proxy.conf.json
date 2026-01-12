@@ -1,0 +1,10 @@
+{
+    "/api/product": {
+        "target": "https://qlts-api.adp-p.com",
+        "secure": true,
+        "changeOrigin": true,
+        "pathRewrite": {
+            "^/api/product": "/api"
+        }
+    }
+}
